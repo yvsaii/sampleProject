@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            gap: 3rem;
+        }
+
+        .timer {
+            display: flex;
+            gap: 2rem;
+            font-size: 3rem;
+        }
+        .btns{
+            display: flex;
+            gap: 3rem;
+        }
+        .btns button{
+            width: 100px;
+            padding: 10px 5px;
+            cursor: pointer;
+
+        }
+    </style>
+</head>
+
+<body>
+    <h2 style="font-size: 4rem;">Timer⏲️</h2>
+    <div class="timer">
+        <p id="hours">00 </p>
+        <p>:</p>
+        <p id="minutes">00 </p>
+        <p>:</p>
+        <p id="seconds">00</p>
+
+    </div>
+    <div class="btns">
+        <button id="start">Start</button>
+        <button id="restart">Restart</button>
+    </div>
+    <script>
+    var hours = document.getElementById("hours");
+    var minutes = document.getElementById("minutes");
+    var seconds = document.getElementById("seconds");
+    var startBtn = document.getElementById('start');
+    var restartBtn = document.getElementById('restart');
+
+    let timer = null;   // store interval ID
+
+    startBtn.addEventListener("click", function () {
+
+        // Prevent multiple intervals
+        if (timer !== null) return;
+
+        timer = setInterval(() => {
+            let sec = Number(seconds.textContent);
+            let min = Number(minutes.textContent);
+            let hrs = Number(hours.textContent);
+
+            sec++;
+            if (sec === 60) {
+                sec = 0;
+                min++;
+            }
+            if (min === 60) {
+                min = 0;
+                hrs++;
+            }
+
+            seconds.textContent = String(sec).padStart(2, "0");
+            minutes.textContent = String(min).padStart(2, "0");
+            hours.textContent = String(hrs).padStart(2, "0");
+
+        }, 1000);
+    });
+
+    restartBtn.addEventListener("click", function () {
+        clearInterval(timer);
+        timer = null;
+
+        // reset to 00:00:00
+        hours.textContent = "00";
+        minutes.textContent = "00";
+        seconds.textContent = "00";
+    });
+</script>
+
+</body>
+
+</html> 
